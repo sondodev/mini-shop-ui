@@ -1,0 +1,25 @@
+.form {
+    display: grid;
+    gap: 10px;
+    max-width: 240px;
+    grid-template-columns: 1fr 2fr;
+}
+
+label {
+    justify-self: start;
+}
+
+input{
+    justify-self: end;
+    width: 100%;
+}
+
+.button-row {
+    grid-column: 1 / span 2;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.button-row button {
+    width: 100%;
+}

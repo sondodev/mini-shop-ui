@@ -1,0 +1,38 @@
+<h2>Products</h2>
+<button (click)="reload()" [disabled]="psv.loading()">Reload</button>
+@if (psv.loading()){
+<div>Loading...</div>
+} @if (!psv.loading()) {
+<table class="table">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Price</th>
+      <th>Stock</th>
+      @if(auth.isLoggedIn()) {
+      <th></th>
+      }
+    </tr>
+  </thead>
+  <tbody>
+    @for (product of psv.products(); track product.id) {
+    <tr>
+      <td>{{ product.name }}</td>
+      <td>{{ product.price | currency : "VND" }}</td>
+      <td>{{ product.stock }}</td>
+      @if (auth.isLoggedIn()) {
+      <td>
+        <button (click)="add(product)" [disabled]="product.stock <= 0">
+          Add to cart
+        </button>
+      </td>
+      }
+    </tr>
+    }
+  </tbody>
+</table>
+} @if (auth.isAdmin()) {
+<p>
+  <a routerLink="/admin/products/new">+ Create product (Admin)</a>
+</p>
+}

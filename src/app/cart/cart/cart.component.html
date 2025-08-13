@@ -1,0 +1,27 @@
+<h2>Cart</h2>
+@if (cart.items().length) {
+<table class="table">
+  <tr>
+    <th>Product</th>
+    <th>Qty</th>
+    <th>Price</th>
+    <th></th>
+  </tr>
+  @for (item of cart.items(); track item.product.id) {
+  <tr>
+    <td>{{ item.product.name }}</td>
+    <td>{{ item.quantity }}</td>
+    <td>{{ item.product.price * item.quantity | currency : "VND" }}</td>
+    <td><button (click)="remove(item.product.id)">x</button></td>
+  </tr>
+  }
+</table>
+} @if (!cart.items().length) {
+<p>Cart is empty.</p>
+}
+<p>
+  Total: <b>{{ cart.total() | currency : "VND" }}</b>
+</p>
+@if (cart.items().length) {
+<a routerLink="/checkout">Go to checkout</a>
+}

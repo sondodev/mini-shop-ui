@@ -1,0 +1,9 @@
+<h2>Login</h2>
+<form [formGroup]="form" (ngSubmit)="submit()" class="form">
+  <label>Email <input formControlName="email" type="email" /></label>
+  <label>Password <input formControlName="password" type="password" /></label>
+  <button [disabled]="form.invalid || busy()">Login</button>
+  @if (error()) {
+  <p class="err">{{ error() }}</p>
+  }
+</form>

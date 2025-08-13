@@ -1,0 +1,15 @@
+<h2>New Product</h2>
+<form [formGroup]="form" (ngSubmit)="submit()" class="form">
+  <label for="name">Name</label>
+  <input id="name" formControlName="name" />
+
+  <label for="price">Price</label>
+  <input id="price" formControlName="price" type="number" />
+
+  <label for="stock">Stock</label>
+  <input id="stock" formControlName="stock" type="number" />
+
+  <div class="button-row">
+    <button [disabled]="form.invalid || busy()">Create</button>
+  </div>
+</form>

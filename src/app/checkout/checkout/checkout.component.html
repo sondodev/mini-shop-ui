@@ -1,0 +1,7 @@
+<h2>Checkout</h2>
+<button (click)="placeOrder()" [disabled]="busy() || cart.items().length === 0">
+  Place order
+</button>
+@if (msg()) {
+<p [class.err]="isError()">{{ msg() }}</p>
+}
